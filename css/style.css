@@ -108,7 +108,7 @@ h1,h2,h3,p,ul{margin:0}
 .stage.full{position:fixed;inset:0;z-index:60;height:100%;min-height:0;background:var(--bg)}
 .stage.full .canvas{height:100%;touch-action:none}
 
-.panel{background:var(--paper);border-left:1px solid var(--line);overflow:auto;padding:0 0 30px;overscroll-behavior:contain}
+.panel{background:var(--paper);border-left:1px solid var(--line);overflow:auto;padding:0 0 30px}
 .ph{background:var(--wash);border-bottom:1px solid var(--wash2);padding:18px 22px;display:flex;gap:16px;align-items:center}
 .ph .medal{width:108px;height:108px;margin:0}.ph .medal svg{width:68px;height:68px}
 .ph h2{font:800 23.8px/1.35 var(--en);overflow-wrap:anywhere}
@@ -184,8 +184,8 @@ blockquote .lk{display:block;font-size:16px;font-style:normal;margin-top:2px}
  .tabs button{flex:0 0 auto}
  .stage{display:block;height:auto;min-height:0}
  .canvas{height:66vh}.stage.full .panel:not(.sheet){display:none}.hint{width:max-content;max-width:88%;text-align:center;font-size:16px}
- .panel{border-left:0;border-top:4px solid var(--age)}
- .panel.sheet{position:fixed;z-index:50;left:0;right:0;bottom:0;max-height:72vh;border-radius:16px 16px 0 0;box-shadow:0 -10px 40px rgba(24,32,44,.35)}
+ .panel{overflow:visible;border-left:0;border-top:4px solid var(--age)}
+ .panel.sheet{position:fixed;z-index:50;left:0;right:0;bottom:0;max-height:72vh;overflow:auto;overscroll-behavior:contain;border-radius:16px 16px 0 0;box-shadow:0 -10px 40px rgba(24,32,44,.35)}
  .panel.sheet .x{display:grid;place-items:center;position:sticky;top:8px;margin:8px 10px -52px auto;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 1px 6px rgba(24,32,44,.3);z-index:2}
  .x svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.4;fill:none}
  .jump{flex-wrap:nowrap;overflow-x:auto;pointer-events:auto}.jump button{white-space:nowrap;flex:none}
