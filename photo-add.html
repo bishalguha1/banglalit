@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ছবি যোগ করুন | বাংলা সাহিত্যের বৃক্ষ</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+:root{--age:#1f7a4d}body{padding-bottom:60px}.wrap{max-width:1180px;margin:0 auto;padding:24px 20px}h1{font:800 30px/1.35 var(--en)}.wrap>p{margin:6px 0 14px;max-width:760px}
+.row1{display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}
+h2{font:700 20px/1.4 var(--en);margin:22px 0 8px}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.w{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px 8px;text-align:center;font:600 15px/1.4 var(--bn)}.w.has{border-color:var(--ok)}.w.over{background:var(--wash2)}
+.w .medal{width:84px;height:84px}.w small{display:block;font-weight:400;color:var(--soft);font-size:13px}.w .medal i{font-size:24px}
+dialog{border:0;border-radius:14px;padding:20px;width:min(440px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.35)}dialog::backdrop{background:rgba(24,32,44,.55)}
+canvas{width:100%;aspect-ratio:1;border-radius:50%;background:#dfe6ed;cursor:grab;touch-action:none;display:block;margin:12px 0}input[type=range]{width:100%}.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+</style></head><body><div class="wrap">
+<h1>লেখকদের ছবি যোগ করুন</h1>
+<p>প্রথমে নিচের বোতামে চেপে এই site-এর <b>images</b> folder বেছে দিন। তারপর লেখকের ঘরে ছবি টেনে ছাড়ুন, অথবা ঘরে চেপে ছবি বাছুন বা Ctrl+V দিয়ে paste করুন। ছবি নিজে থেকে গোল মাপে কেটে সঠিক নামে save হবে।</p>
+<p><b>একসঙ্গে অনেক ছবি:</b> file-এর নাম লেখকের নামে (যেমন <b>শামসুর রাহমান.jpg</b>) বা id দিয়ে (<b>shamsur.jpg</b>) রেখে সব একসঙ্গে পাতায় ছেড়ে দিন।</p>
+<div class="row1"><button class="btn" id="dir">images folder বাছুন</button><label><input type="checkbox" id="only" checked> শুধু যাঁদের ছবি নেই</label><b id="st"></b></div><div id="list"></div></div>
+<dialog id="d"><b id="dn"></b> <span id="find"></span><canvas id="c" width="480" height="480"></canvas><input type="range" id="z" min="1" max="4" step=".01" value="1" aria-label="ছবি বড় করুন"><div class="act"><button class="btn" id="save">Save করুন</button><label class="btn alt">ছবি বাছুন<input type="file" accept="image/*" id="f" hidden></label><button class="btn alt" id="no">বন্ধ করুন</button></div></dialog>
+<script>window.AGES=[]</script><script src="data/01-prachin.js"></script><script src="data/02-adimodhyo.js"></script><script src="data/03-ontomodhyo.js"></script><script src="data/04-gadya.js"></script><script src="data/05-nobojagoron.js"></script><script src="data/06-rabindra.js"></script><script src="data/07-nazrul.js"></script><script src="data/08-purbobangla.js"></script><script src="data/09-bangladesh.js"></script><script src="js/parse.js"></script>
+<script>
+const D=parseAges(AGES),$=i=>document.getElementById(i),W=Object.values(D.ent).filter(e=>e.kind==="writer"),has={};let dir=null,cur=null,im=null,x=0,y=0;
+const draw=()=>{$("list").innerHTML=D.ages.map(a=>{const l=W.filter(w=>w.age===a&&(!$("only").checked||!has[w.id]));return l.length?`<h2>${a.name}</h2><div class="g">${l.map(w=>`<button class="w ${has[w.id]?"has":""}" data-id="${w.id}"><span class="medal ${has[w.id]?"face":""}">${has[w.id]?`<img src="${has[w.id]}" alt="">`:`<i>${initials(w.name)}</i>`}</span>${w.name}<small>${w.id}.jpg</small></button>`).join("")}</div>`:""}).join("");$("st").textContent=`ছবি আছে ${bn(Object.keys(has).length)}, বাকি ${bn(W.length-Object.keys(has).length)}`};
+let left=W.length;W.forEach(w=>{const i=new Image;const done=()=>{if(!--left)draw()};i.onload=()=>{has[w.id]=i.src;done()};i.onerror=done;i.src=`images/${w.id}.jpg`});draw();
+$("only").onchange=draw;
+$("dir").onclick=async()=>{if(!window.showDirectoryPicker){$("st").textContent="এই browser সরাসরি save করতে পারে না; ছবি Downloads-এ যাবে, সেখান থেকে images folder-এ রাখুন।";return}try{const d=await showDirectoryPicker({mode:"readwrite"});if(d.name!=="images"&&!confirm(`"${d.name}" folder-এ save হবে। ঠিক আছে?`))return;dir=d;$("dir").textContent="folder: "+d.name}catch(e){}};
+const paint=()=>{const g=$("c").getContext("2d");g.fillStyle="#dfe6ed";g.fillRect(0,0,480,480);if(!im)return;const s=480/Math.min(im.width,im.height)*$("z").value,w=im.width*s,h=im.height*s;x=Math.min(0,Math.max(480-w,x));y=Math.min(0,Math.max(480-h,y));g.drawImage(im,x,y,w,h)};
+const take=async f=>{if(!f||!f.type.startsWith("image/"))return;im=await createImageBitmap(f);$("z").value=1;oz=1;x=(480-im.width*480/Math.min(im.width,im.height))/2;y=0;paint()};
+const open=(id,f)=>{cur=D.ent[id];im=null;$("dn").textContent=cur.name;{const q=encodeURIComponent(cur.name);$("find").innerHTML=`<a target="_blank" rel="noopener" href="https://commons.wikimedia.org/w/index.php?ns6=1&search=${q}">Commons-এ খুঁজুন</a> · <a target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=${q}">Google-এ খুঁজুন</a>`}paint();if(!$("d").open)$("d").showModal();take(f)};
+$("list").onclick=e=>{const b=e.target.closest(".w");if(b)open(b.dataset.id)};
+$("list").ondragover=e=>{const b=e.target.closest(".w");if(b){e.preventDefault();b.classList.add("over")}};$("list").ondragleave=e=>{const b=e.target.closest(".w");if(b)b.classList.remove("over")};
+$("list").ondrop=e=>{const b=e.target.closest(".w");if(b&&e.dataTransfer.files.length<2){e.preventDefault();b.classList.remove("over");open(b.dataset.id,e.dataTransfer.files[0])}};
+addEventListener("paste",e=>{if($("d").open)take([...e.clipboardData.files][0])});$("f").onchange=e=>{take(e.target.files[0]);e.target.value=""};$("no").onclick=()=>$("d").close();
+let oz=1;$("z").oninput=()=>{const n=+$("z").value;x=240-(240-x)*n/oz;y=240-(240-y)*n/oz;oz=n;paint()};
+let p=null;$("c").onpointerdown=e=>{p=[e.clientX,e.clientY];$("c").setPointerCapture(e.pointerId)};$("c").onpointermove=e=>{if(!p)return;const k=480/$("c").clientWidth;x+=(e.clientX-p[0])*k;y+=(e.clientY-p[1])*k;p=[e.clientX,e.clientY];paint()};$("c").onpointerup=()=>p=null;
+const store=(id,b)=>(async()=>{const n=id+".jpg";if(dir){const h=await dir.getFileHandle(n,{create:true}),w=await h.createWritable();await w.write(b);await w.close()}else{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;a.click()}has[id]=URL.createObjectURL(b)})();
+const blob=()=>new Promise(r=>$("c").toBlob(r,"image/jpeg",.86));
+$("save").onclick=async()=>{if(!im)return;await store(cur.id,await blob());$("d").close();draw()};
+const key=s=>s.normalize("NFC").replace(/\.[^.]+$/,"").replace(/[\s_\-\u200c\u200d]+/g,"").toLowerCase(),byName={};W.forEach(w=>{byName[key(w.name)]=byName[w.id]=w.id});
+addEventListener("dragover",e=>e.preventDefault());
+addEventListener("drop",async e=>{e.preventDefault();const fs=[...e.dataTransfer.files];if(fs.length<2&&e.target.closest(".w"))return;let ok=0;const miss=[];for(const f of fs){const id=byName[key(f.name)];if(!id){miss.push(f.name);continue}await take(f);await store(id,await blob());ok++}im=null;draw();$("st").textContent+=` · ${bn(ok)}টি যোগ হলো`+(miss.length?`, নাম মেলেনি: ${miss.join(", ")}`:"")});
+</script></body></html>

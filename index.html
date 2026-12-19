@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>বাংলা সাহিত্যের বৃক্ষ | বিসিএস ও চাকরির প্রস্তুতি</title>
+<meta name="description" content="বিসিএস, ব্যাংক ও সরকারি চাকরির জন্য বাংলা সাহিত্য: যুগভিত্তিক বৃক্ষ, লেখক, রচনা, বিগত প্রশ্ন ও ৪৫০টি কুইজ।">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#prachin">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v8M6 20v-4h20v4M16 12v8"/><circle cx="16" cy="5" r="3"/><circle cx="6" cy="23" r="3"/><circle cx="16" cy="23" r="3"/><circle cx="26" cy="23" r="3"/></svg>
+    <span><b>বাংলা সাহিত্যের বৃক্ষ</b><small>বিসিএস, ব্যাংক ও সরকারি চাকরির প্রস্তুতি</small></span>
+  </a>
+  <div class="search" role="search">
+    <input id="q" type="search" autocomplete="off" placeholder="লেখক, রচনা, চরিত্র বা পঙ্‌ক্তি খুঁজুন" aria-label="খুঁজুন" aria-controls="results">
+    <div id="results" hidden></div>
+  </div>
+</header>
+<nav class="tabs" id="tabs" aria-label="সাহিত্যের যুগ"></nav>
+<main>
+  <section class="stage">
+    <div class="canvas" id="canvas" tabindex="0" aria-label="যুগের বৃক্ষ। টেনে সরান, plus ও minus দিয়ে ছোট-বড় করুন।">
+      <div class="world" id="world"></div>
+      <div class="jump" id="jump"></div>
+      <div class="zoom" role="group" aria-label="ছোট-বড়">
+        <button id="zin" title="বড় করুন" aria-label="বড় করুন"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <output id="zv">১০০%</output>
+        <button id="zout" title="ছোট করুন" aria-label="ছোট করুন"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <button id="zfit" title="পুরো বৃক্ষ দেখুন" aria-label="পুরো বৃক্ষ দেখুন"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        <button id="zfull" title="পুরো পর্দা" aria-label="পুরো পর্দা"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button>
+      </div>
+      <div class="hint" id="hint">Ctrl চেপে স্ক্রল করলে ছোট-বড় হবে</div>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </section>
+  <section class="quiz" id="quiz" aria-label="কুইজ"></section>
+</main>
+<footer class="foot">
+  <span>© 2026 Bishal Guha. All rights reserved. · Last updated: 16 December 2026</span>
+  <span><a class="cred" href="credits.html">Credits</a> Made by <a href="https://bishalguha.com" target="_blank" rel="noopener">bishalguha.com</a></span>
+</footer>
+<script>window.AGES = [];</script>
+<script src="data/01-prachin.js"></script>
+<script src="data/02-adimodhyo.js"></script>
+<script src="data/03-ontomodhyo.js"></script>
+<script src="data/04-gadya.js"></script>
+<script src="data/05-nobojagoron.js"></script>
+<script src="data/06-rabindra.js"></script>
+<script src="data/07-nazrul.js"></script>
+<script src="data/08-purbobangla.js"></script>
+<script src="data/09-bangladesh.js"></script>
+<script src="data/images.js"></script>
+<script src="js/parse.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
